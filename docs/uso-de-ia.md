@@ -30,7 +30,7 @@ git log --all --grep="Co-Authored-By: Claude" --format='%h %ad %an %s' --date=sh
 | Integrante | Ferramenta(s) | Onde usou (sprint / tarefa / PR) | Ajudou em quê | Atrapalhou em quê |
 | :--- | :--- | :--- | :--- | :--- |
 | Allyson | Claude Code | Sprint 2: CI, Docker, testes, métricas, docs (PRs #66–#68, #79) | Fazer em horas a infraestrutura que eu não dominava; achar problemas antigos | Volume grande de mudanças para revisar; não validou localmente |
-| Allane | *(preencher)* | | | |
+| Allane | Chat GPT | Sprint 1 e 2: Documentos e retrospectivas| Aprender conceitos discutidos em aula e no seu desenvolvimento | Na hora de calcular algumas métricas|
 | Renato | Gemini / Antigravity | Sprints 1 e 2: GitFlow, proteção de branch, debug do Docker Compose, retrospectivas e docs (PRs #60, #64, #81, README) | Diagnosticar falhas de ambiente/CI (como o healthcheck do backend no Compose), padronizar commits/PRs e estruturar a documentação | Sugestões genéricas exigiram validação local e ajustes manuais (ex.: endpoints reais da API e regras de proteção de branch) |
 
 ## 3. Avaliação do grupo
