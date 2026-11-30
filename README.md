@@ -245,3 +245,101 @@ Quando os serviços estiverem saudáveis:
 1. Em **Configurações → Salas**, cadastre uma sala; em **Configurações → Equipamentos**, cadastre um equipamento nessa sala.
 2. Em **Nova Solicitação**, abra um chamado (descrição com no mínimo 10 caracteres).
 3. Volte ao **Dashboard**: o chamado aparece como
+
+4. Para parar: `Ctrl+C` e `docker compose down` (acrescente `-v` para apagar também os dados do banco).
+
+> As portas 4200, 8080 e 5432 precisam estar livres. Se você já tem um PostgreSQL local na 5432, pare-o antes.
+
+### Rodando os testes e o lint (como no CI)
+
+```bash
+# backend (JDK 21 + Maven; os testes de integração precisam do Postgres: docker compose up -d postgres)
+cd backend && mvn checkstyle:check && mvn verify
+
+# frontend (Node 22)
+cd frontend && npm ci && npm run lint && npm run test:ci && npm run build
+```
+
+
+---
+
+## Desenvolvimento local sem Docker
+
+
+### 1. Pré-requisitos
+- **Node.js** (v20+) e **npm**
+- **Java JDK** (v21+) e **Maven**
+- **PostgreSQL** rodando na porta 5432 com banco criado:
+
+#### 1.1. Configuração do Banco de Dados PostgreSQL (Recomendação inicial)
+
+A aplicação está configurada no arquivo `application.properties` com os seguintes dados:
+
+- **Usuário**: postgres 
+
+- **Senha**: postgres 
+
+- **Banco de Dados**: manutenciona 
+
+**1.2. Instale e inicie o serviço do PostgreSQL Nativo**: 
+
+```bash
+sudo apt install postgresql postgresql-contrib
+```
+
+```bash
+sudo systemctl start postgresql
+```
+
+**1.3. Acesse o console do PostgreSQL**: 
+
+```bash
+sudo -u postgres psql
+```
+
+
+**1.4. Defina a senha do usuário postgres e crie a base de dados do projeto**: 
+
+```sql
+ALTER USER postgres WITH PASSWORD 'postgres';
+ ```
+
+  ```sql
+  CREATE DATABASE manutenciona;
+  ```
+
+**1.5 Outra opção é usar PostgreSQL via Docker Compose**
+
+```bash
+docker compose up -d 
+```
+
+---
+
+### 2. Backend (Spring Boot)
+
+Entre na pasta `backend/` e execute:
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+ou
+
+```bash
+mvn spring-boot:run
+```
+
+> A API estará disponível em: `http://localhost:8080`
+
+---
+
+### 3. Frontend (Angular)
+
+Em outro terminal, entre na pasta `frontend/` e execute:
+```bash
+cd frontend
+npm install
+npm start
+```
+> O sistema estará acessível em: `http://localhost:4200`
