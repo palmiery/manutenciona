@@ -37,7 +37,7 @@
 - **Integração:** Projeto independente (sem integração com Web II ou Sistemas Móveis)
 - **Quadro de Tarefas (Kanban):** [GitHub Projects #10](https://github.com/users/palmiery/projects/10)
 - **Documentação Completa da Proposta:** [docs/proposta.md](docs/proposta.md)
-- **Vídeos das sprints:** [Sprint 0](https://drive.google.com/file/d/1xyWuTEPhsBFx8A9Q8vdMAbQfeu0ffisO/view?usp=sharing) · [Sprint 1](https://drive.google.com/file/d/1PpU1KvrZdvxzb_to7XDu38sT94b7hbza/view?usp=drive_link) · **Sprint 2 (final): _LINK DO VÍDEO AQUI_**
+- **Vídeos das sprints:** [Sprint 0](https://drive.google.com/file/d/1xyWuTEPhsBFx8A9Q8vdMAbQfeu0ffisO/view?usp=sharing) · [Sprint 1](https://drive.google.com/file/d/1PpU1KvrZdvxzb_to7XDu38sT94b7hbza/view?usp=drive_link) · **[Sprint 2 (final)](https://drive.google.com/file/d/1jSUdhsi8Zq2yp75klsKtgAdV9Bj3cVb8/view?usp=drivesdk)**
 
 ### Sprint 2 (entrega final) — onde está cada coisa
 
@@ -201,7 +201,7 @@ palmiery-manutenciona/
 
 #### 2. Clone e acesse o diretório do projeto
 ```bash
-git clone [https://github.com/palmiery/manutenciona.git](https://github.com/palmiery/manutenciona.git)
+git clone https://github.com/palmiery/manutenciona.git
 cd manutenciona
 ```
 
@@ -244,7 +244,7 @@ Quando os serviços estiverem saudáveis:
 **O que esperar:** o sistema abre no **Dashboard** com os contadores zerados. Para testar o fluxo completo do MVP:
 1. Em **Configurações → Salas**, cadastre uma sala; em **Configurações → Equipamentos**, cadastre um equipamento nessa sala.
 2. Em **Nova Solicitação**, abra um chamado (descrição com no mínimo 10 caracteres).
-3. Volte ao **Dashboard**: o chamado aparece como
+3. Volte ao **Dashboard**: o chamado aparece como *Pendente*; altere status e prioridade direto na lista e filtre por status e sala.
 
 4. Para parar: `Ctrl+C` e `docker compose down` (acrescente `-v` para apagar também os dados do banco).
 
